@@ -26,7 +26,8 @@ $(document).ready(function () {
 });
 
 function resize() {
-	var $impaakt = $("#impaakt"),
+	var $machinisteweb = $("#machinisteweb"),
+		$impaakt = $("#impaakt"),
 		$ametis = $("#ametis"),
 		$orchardid = $("#orchardid"),
 		$knowledgeexpert = $("#knowledgeexpert"),
@@ -42,6 +43,7 @@ function resize() {
 		$experiences = $("#experiences");
 
 	// Destruction des calculs pr�c�dents.
+	$machinisteweb.removeAttr("style");
 	$impaakt.removeAttr("style");
 	$ametis.removeAttr("style");
 	$orchardid.removeAttr("style");
@@ -60,6 +62,7 @@ function resize() {
 	// Cr�ation de la timeline.
 	// En PC et grande tablette.
 	if ($(window).width() > 660) {
+		$impaakt.css("top", $machinisteweb.position().top + $machinisteweb.height());
 		$ametis.css("top", $impaakt.position().top + $impaakt.height());
 		$orchardid.css("top", $ametis.position().top + $ametis.height());
 		$knowledgeexpert.css("top", $orchardid.position().top + $orchardid.height());
@@ -69,18 +72,19 @@ function resize() {
 		$itin.css("top", $bfine.position().top); $itin.height($bfine.height() + $infovive.height());
 		$iut.css("top", $itin.position().top + $itin.height());
 		$bac.css("top", $iut.position().top + $iut.height());
-		$post.css("top", $impaakt.position().top).height($impaakt.height());
+		$post.css("top", $machinisteweb.position().top).height($machinisteweb.height() + $impaakt.height());
 		$pre.css("top", $iut.position().top).height($iut.height() + $bac.height());
 
 		$itinArticle.css("height", $itin.height() - 32);
 
-		$experiences.height( $impaakt.height() + $ametis.height() + $orchardid.height() + $knowledgeexpert.height() + $mediawelcome.height() + $bfine.height() + $infovive.height() + $iut.height() + $bac.height() + 32 );
+		$experiences.height( $machinisteweb.height() + $impaakt.height() + $ametis.height() + $orchardid.height() + $knowledgeexpert.height() + $mediawelcome.height() + $bfine.height() + $infovive.height() + $iut.height() + $bac.height() + 32 );
 
 		// Alternance
 		$("#bfine ins").css("top", (($bfine.height() / 4) * 2) - 16);
 		$("#infovive ins").css("top", (($infovive.height() / 4) * 2) + 16);
 	// En mobile et petite tablette.
 	} else {
+		$impaakt.css("top", $machinisteweb.position().top + $machinisteweb.height());
 		$ametis.css("top", $impaakt.position().top + $impaakt.height());
 		$orchardid.css("top", $ametis.position().top + $ametis.height());
 		$knowledgeexpert.css("top", $orchardid.position().top + $orchardid.height());
@@ -95,13 +99,14 @@ function resize() {
 
 		// Diff�rent si on affiche pro ou per
 		if ($experiences.hasClass("pro")) {
-			$experiences.height( $impaakt.height() + $ametis.height() + $orchardid.height() + $knowledgeexpert.height() + $mediawelcome.height() + $bfine.height() + $infovive.height() + 96 );
+			$experiences.height( $machinisteweb.height() + $impaakt.height() + $ametis.height() + $orchardid.height() + $knowledgeexpert.height() + $mediawelcome.height() + $bfine.height() + $infovive.height() + 96 );
 		} else {
 			$experiences.height( $post.height() + $itin.height() + $iut.height() + $bac.height() + $pre.height() + 96 );
 		}
 	}
 
 	// Responsivit� des dur�es en hauteur.
+	$("#machinisteweb div").css("height", $machinisteweb.height() - 32).css("padding-top", ($machinisteweb.height() - 40) / 2);
 	$("#impaakt div").css("height", $impaakt.height() - 32).css("padding-top", ($impaakt.height() - 40) / 2);
 	$("#ametis div").css("height", $ametis.height() - 32).css("padding-top", ($ametis.height() - 40) / 2);
 	$("#orchardid div").css("height", $orchardid.height() - 32).css("padding-top", ($orchardid.height() - 40) / 2);

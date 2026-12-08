@@ -1,8 +1,19 @@
 {
+  "name": "resume-atlas",
+  "version": "1.0.0",
   "scripts": {
-    "start": "node bruno.lesieur.name.na"
+    "start": "node server.na",
+    "prod": "node bruno.lesieur.name.na"
   },
   "dependencies": {
-    "node-atlas": "2.0.8"
+    "node-atlas": "3.0.0"
+  },
+  "overrides": {
+    "stylus": {
+      "glob": {
+        ".": "14.0.8",
+        "minimatch": "11.0.11"
+      }
+    }
   }
 }

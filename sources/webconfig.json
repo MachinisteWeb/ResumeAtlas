@@ -14,10 +14,6 @@
 			"languageCode": "en",
 			"output": "/en/index.html"
 		},
-		"/cv": {
-			"view": "cv.htm",
-			"output": "/cv.html"
-		},
 		"/": {
 			"view": "index.htm",
 			"output": "/index.html"

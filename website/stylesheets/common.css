@@ -19,7 +19,7 @@ body {
   /*font-size: 1.4rem;*/
 }
 small {
-  font-size: .5em;
+  font-size: 0.5em;
 }
 ins {
   text-decoration: none;
@@ -128,9 +128,10 @@ section {
   font-size: 1.3rem;
   padding: 2px 12px;
   margin: 2px;
+  font-weight: 300;
 }
-.skills .jellybean a {
-	font-weight: 300;
+.skills .jellybean strong {
+  font-weight: 700;
 }
 .essential {
   width: 30%;
@@ -357,6 +358,12 @@ hr {
   color: #aaaaaa;
   font-size: 0.8em;
 }
+.experiences .dates {
+  color: #aaaaaa;
+  font-size: 0.8em;
+  font-weight: 700;
+  font-style: italic;
+}
 .experiences .item time,
 .experiences .item3 time {
   position: absolute;
@@ -398,6 +405,9 @@ hr {
   display: none;
 }
 /** Surcharg� en jQuery pour la responsivit� **/
+.experiences .machinisteweb .first {
+  top: 40%;
+}
 .experiences .impaakt .first {
   top: 5%;
 }
@@ -507,6 +517,10 @@ dd {
   padding-left: 36px;
   margin-top: 2px;
   margin-bottom: 2px;
+}
+.machinisteweb {
+  left: 0;
+  width: 50%;
 }
 .impaakt {
   left: 0;
@@ -722,6 +736,9 @@ tfoot th h2 {
     float: none;
     width: auto;
     display: none;
+  }
+  .machinisteweb {
+    width: 100%;
   }
   .impaakt {
     width: 100%;
